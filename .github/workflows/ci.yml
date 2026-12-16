@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # The contract in schema/ is valid OpenAPI 3.1 and the generated code is what it generates.
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openapi-spec-validator==0.7.2
+      - run: python3 scripts/validate.py
+      - run: scripts/generate.sh
+      - name: The generated client is current
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then git status --short | head -40; git diff | head -200; echo "::error::run scripts/generate.sh and commit the result"; exit 1; fi
+
+  # Free Pascal 3.2 from the distribution (Linux) and Homebrew (macOS): the units, the FPCUnit tests against the
+  # mock of the API and the example.
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Free Pascal
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -qq && sudo apt-get install -y -qq fpc >/dev/null; else brew install fpc; fi
+          fpc -iV
+      - name: The mock of the API
+        run: |
+          python tests/mock_server.py mock-port.txt > mock.log 2>&1 &
+          for _ in $(seq 1 120); do [ -s mock-port.txt ] && break; sleep 0.5; done
+          [ -s mock-port.txt ] || { cat mock.log; echo "::error::the mock did not start"; exit 1; }
+          echo "EXP_MOCK_URL=http://127.0.0.1:$(cat mock-port.txt)" >> "$GITHUB_ENV"
+      - name: Build
+        run: |
+          mkdir -p build/units
+          fpc -Mdelphi -Fusrc -Futests -FUbuild/units -FEbuild tests/runtests.lpr
+          fpc -Mdelphi -Fusrc -FUbuild/units -FEbuild examples/children.lpr
+      - name: The tests against the mock
+        run: build/runtests
+      - name: The example against the mock
+        run: build/children "$EXP_MOCK_URL/api/content/v1" 2 eng-GB | tee children.txt && test "$(wc -l < children.txt)" -eq 4
+      - name: The log of the mock
+        if: always()
+        run: cat mock.log || true
+
+  # The Lazarus package builds with lazbuild, as the Online Package Manager installs it; on Windows the tests run too.
+  lazarus:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: gcarreno/setup-lazarus@v3.4.1
+        with:
+          lazarus-version: stable
+      - run: lazbuild --version || true
+      - run: lazbuild exponentialcms_client.lpk
+      - name: The tests against the mock
+        if: runner.os == 'Windows'
+        run: |
+          python tests/mock_server.py mock-port.txt > mock.log 2>&1 &
+          for _ in $(seq 1 120); do [ -s mock-port.txt ] && break; sleep 0.5; done
+          [ -s mock-port.txt ] || { cat mock.log; echo "::error::the mock did not start"; exit 1; }
+          export EXP_MOCK_URL="http://127.0.0.1:$(cat mock-port.txt)"
+          mkdir -p build/units
+          fpc -Mdelphi -Fusrc -Futests -FUbuild/units -FEbuild tests/runtests.lpr
+          build/runtests.exe
+          cat mock.log

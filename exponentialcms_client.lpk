@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <PathDelim Value="\"/>
+    <Name Value="exponentialcms_client"/>
+    <Type Value="RunTimeOnly"/>
+    <Author Value="7x (se7enx.com)"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <PathDelim Value="\"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="src"/>
+        <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+      <Parsing>
+        <SyntaxOptions>
+          <SyntaxMode Value="Delphi"/>
+        </SyntaxOptions>
+      </Parsing>
+    </CompilerOptions>
+    <Description Value="The client of the Exponential CMS content REST API (/api/content/v1), generated from the kernel's headless contract (OpenAPI 3.1): records for the value types, a method per operation, fphttpclient with opensslsockets and fpjson."/>
+    <License Value="MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later, at your choice (see LICENSING.md)."/>
+    <Version Release="1"/>
+    <Files Count="4">
+      <Item1>
+        <Filename Value="src\ExpCmsJson.pas"/>
+        <UnitName Value="ExpCmsJson"/>
+      </Item1>
+      <Item2>
+        <Filename Value="src\ExpCmsModels.pas"/>
+        <UnitName Value="ExpCmsModels"/>
+      </Item2>
+      <Item3>
+        <Filename Value="src\ExpCmsTransport.pas"/>
+        <UnitName Value="ExpCmsTransport"/>
+      </Item3>
+      <Item4>
+        <Filename Value="src\ExpCmsClient.pas"/>
+        <UnitName Value="ExpCmsClient"/>
+      </Item4>
+    </Files>
+    <RequiredPkgs Count="1">
+      <Item1>
+        <PackageName Value="FCL"/>
+      </Item1>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

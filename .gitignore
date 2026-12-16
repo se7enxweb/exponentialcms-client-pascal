@@ -1,0 +1,9 @@
+/build/
+/lib/
+/backup/
+*.o
+*.ppu
+*.compiled
+*.exe
+mock-port.txt
+mock.log
