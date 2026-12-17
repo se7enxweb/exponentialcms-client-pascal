@@ -574,6 +574,62 @@ type
     Classes: Int64;
   end;
 
+  TExpAuthorArray = array of TExpAuthor;
+
+  TExpBinaryFileArray = array of TExpBinaryFile;
+
+  TExpContentBaseArray = array of TExpContentBase;
+
+  TExpContentClassListArray = array of TExpContentClassList;
+
+  TExpContentPageArray = array of TExpContentPage;
+
+  TExpContentReferenceArray = array of TExpContentReference;
+
+  TExpCountryArray = array of TExpCountry;
+
+  TExpCurrencyPriceArray = array of TExpCurrencyPrice;
+
+  TExpEnhancedLinkArray = array of TExpEnhancedLink;
+
+  TExpEnumValueArray = array of TExpEnumValue;
+
+  TExpGeoLocationArray = array of TExpGeoLocation;
+
+  TExpImageArray = array of TExpImage;
+
+  TExpImageFocalPointArray = array of TExpImageFocalPoint;
+
+  TExpLinkArray = array of TExpLink;
+
+  TExpLocationArray = array of TExpLocation;
+
+  TExpMatrixArray = array of TExpMatrix;
+
+  TExpMetadataArray = array of TExpMetadata;
+
+  TExpOptionGroupArray = array of TExpOptionGroup;
+
+  TExpOptionListArray = array of TExpOptionList;
+
+  TExpPageLinksArray = array of TExpPageLinks;
+
+  TExpPriceArray = array of TExpPrice;
+
+  TExpProblemArray = array of TExpProblem;
+
+  TExpRangeArray = array of TExpRange;
+
+  TExpRatingArray = array of TExpRating;
+
+  TExpRichTextArray = array of TExpRichText;
+
+  TExpVersionArray = array of TExpVersion;
+
+  TExpVersionOpenapiArray = array of TExpVersionOpenapi;
+
+  TExpVersionGraphqlArray = array of TExpVersionGraphql;
+
 const
   // The values of TExpEnhancedLinkType as the API writes them.
   ExpEnhancedLinkTypeNames: array[TExpEnhancedLinkType] of string = ('internal', 'external', '');
@@ -633,6 +689,34 @@ function ExpDecodeInt64Array(const AJson: IExpJson; const AWhere: string): TExpI
 function ExpDecodeVersionOpenapi(const AJson: IExpJson; const AWhere: string): TExpVersionOpenapi;
 function ExpDecodeVersionGraphql(const AJson: IExpJson; const AWhere: string): TExpVersionGraphql;
 function ExpDecodeVersion(const AJson: IExpJson; const AWhere: string): TExpVersion;
+function ExpDecodeAuthorArray(const AJson: IExpJson; const AWhere: string): TExpAuthorArray;
+function ExpDecodeBinaryFileArray(const AJson: IExpJson; const AWhere: string): TExpBinaryFileArray;
+function ExpDecodeContentBaseArray(const AJson: IExpJson; const AWhere: string): TExpContentBaseArray;
+function ExpDecodeContentClassListArray(const AJson: IExpJson; const AWhere: string): TExpContentClassListArray;
+function ExpDecodeContentPageArray(const AJson: IExpJson; const AWhere: string): TExpContentPageArray;
+function ExpDecodeContentReferenceArray(const AJson: IExpJson; const AWhere: string): TExpContentReferenceArray;
+function ExpDecodeCountryArray(const AJson: IExpJson; const AWhere: string): TExpCountryArray;
+function ExpDecodeCurrencyPriceArray(const AJson: IExpJson; const AWhere: string): TExpCurrencyPriceArray;
+function ExpDecodeEnhancedLinkArray(const AJson: IExpJson; const AWhere: string): TExpEnhancedLinkArray;
+function ExpDecodeEnumValueArray(const AJson: IExpJson; const AWhere: string): TExpEnumValueArray;
+function ExpDecodeGeoLocationArray(const AJson: IExpJson; const AWhere: string): TExpGeoLocationArray;
+function ExpDecodeImageArray(const AJson: IExpJson; const AWhere: string): TExpImageArray;
+function ExpDecodeImageFocalPointArray(const AJson: IExpJson; const AWhere: string): TExpImageFocalPointArray;
+function ExpDecodeLinkArray(const AJson: IExpJson; const AWhere: string): TExpLinkArray;
+function ExpDecodeLocationArray(const AJson: IExpJson; const AWhere: string): TExpLocationArray;
+function ExpDecodeMatrixArray(const AJson: IExpJson; const AWhere: string): TExpMatrixArray;
+function ExpDecodeMetadataArray(const AJson: IExpJson; const AWhere: string): TExpMetadataArray;
+function ExpDecodeOptionGroupArray(const AJson: IExpJson; const AWhere: string): TExpOptionGroupArray;
+function ExpDecodeOptionListArray(const AJson: IExpJson; const AWhere: string): TExpOptionListArray;
+function ExpDecodePageLinksArray(const AJson: IExpJson; const AWhere: string): TExpPageLinksArray;
+function ExpDecodePriceArray(const AJson: IExpJson; const AWhere: string): TExpPriceArray;
+function ExpDecodeProblemArray(const AJson: IExpJson; const AWhere: string): TExpProblemArray;
+function ExpDecodeRangeArray(const AJson: IExpJson; const AWhere: string): TExpRangeArray;
+function ExpDecodeRatingArray(const AJson: IExpJson; const AWhere: string): TExpRatingArray;
+function ExpDecodeRichTextArray(const AJson: IExpJson; const AWhere: string): TExpRichTextArray;
+function ExpDecodeVersionArray(const AJson: IExpJson; const AWhere: string): TExpVersionArray;
+function ExpDecodeVersionOpenapiArray(const AJson: IExpJson; const AWhere: string): TExpVersionOpenapiArray;
+function ExpDecodeVersionGraphqlArray(const AJson: IExpJson; const AWhere: string): TExpVersionGraphqlArray;
 
 // A field of a content as a value type of the contract: False when the field is absent or null. Raises
 // EExpDecodeError when it is not of that type.
@@ -686,6 +770,34 @@ function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AV
 function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpVersionOpenapi): Boolean; overload;
 function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpVersionGraphql): Boolean; overload;
 function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpVersion): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpAuthorArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpBinaryFileArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpContentBaseArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpContentClassListArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpContentPageArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpContentReferenceArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpCountryArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpCurrencyPriceArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpEnhancedLinkArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpEnumValueArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpGeoLocationArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpImageArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpImageFocalPointArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpLinkArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpLocationArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpMatrixArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpMetadataArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpOptionGroupArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpOptionListArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpPageLinksArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpPriceArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpProblemArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpRangeArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpRatingArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpRichTextArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpVersionArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpVersionOpenapiArray): Boolean; overload;
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpVersionGraphqlArray): Boolean; overload;
 
 implementation
 
@@ -772,6 +884,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     Result[I] := ExpAsString(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
@@ -972,6 +1085,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     Result[I] := ExpDecodeSelectionOption(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
@@ -1029,6 +1143,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     Result[I] := ExpDecodeContentClassField(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
@@ -1088,6 +1203,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     Result[I] := ExpDecodeContentClass(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
@@ -1121,6 +1237,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     Result[I] := ExpDecodeContent(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
@@ -1441,6 +1558,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     Result[I] := ExpDecodeImageVariation(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
@@ -1520,6 +1638,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     if ExpPresent(AJson.Item(I)) then
@@ -1533,6 +1652,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     Result[I] := ExpDecodeNullableStringArray(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
@@ -1636,6 +1756,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     Result[I] := ExpDecodeOption(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
@@ -1887,6 +2008,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     Result[I] := ExpDecodeRichTextLink(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
@@ -1928,6 +2050,7 @@ var
   I: Integer;
 begin
   ExpExpectArray(AJson, AWhere);
+  Result := nil;
   SetLength(Result, AJson.Count);
   for I := 0 to AJson.Count - 1 do
     Result[I] := ExpAsInt64(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
@@ -2031,6 +2154,314 @@ begin
     Result.Classes := ExpAsInt64(V, AWhere + '.classes')
   else
     ExpMissing(AWhere, 'classes');
+end;
+
+function ExpDecodeAuthorArray(const AJson: IExpJson; const AWhere: string): TExpAuthorArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeAuthor(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeBinaryFileArray(const AJson: IExpJson; const AWhere: string): TExpBinaryFileArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeBinaryFile(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeContentBaseArray(const AJson: IExpJson; const AWhere: string): TExpContentBaseArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeContentBase(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeContentClassListArray(const AJson: IExpJson; const AWhere: string): TExpContentClassListArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeContentClassList(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeContentPageArray(const AJson: IExpJson; const AWhere: string): TExpContentPageArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeContentPage(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeContentReferenceArray(const AJson: IExpJson; const AWhere: string): TExpContentReferenceArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeContentReference(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeCountryArray(const AJson: IExpJson; const AWhere: string): TExpCountryArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeCountry(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeCurrencyPriceArray(const AJson: IExpJson; const AWhere: string): TExpCurrencyPriceArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeCurrencyPrice(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeEnhancedLinkArray(const AJson: IExpJson; const AWhere: string): TExpEnhancedLinkArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeEnhancedLink(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeEnumValueArray(const AJson: IExpJson; const AWhere: string): TExpEnumValueArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeEnumValue(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeGeoLocationArray(const AJson: IExpJson; const AWhere: string): TExpGeoLocationArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeGeoLocation(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeImageArray(const AJson: IExpJson; const AWhere: string): TExpImageArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeImage(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeImageFocalPointArray(const AJson: IExpJson; const AWhere: string): TExpImageFocalPointArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeImageFocalPoint(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeLinkArray(const AJson: IExpJson; const AWhere: string): TExpLinkArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeLink(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeLocationArray(const AJson: IExpJson; const AWhere: string): TExpLocationArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeLocation(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeMatrixArray(const AJson: IExpJson; const AWhere: string): TExpMatrixArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeMatrix(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeMetadataArray(const AJson: IExpJson; const AWhere: string): TExpMetadataArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeMetadata(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeOptionGroupArray(const AJson: IExpJson; const AWhere: string): TExpOptionGroupArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeOptionGroup(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeOptionListArray(const AJson: IExpJson; const AWhere: string): TExpOptionListArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeOptionList(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodePageLinksArray(const AJson: IExpJson; const AWhere: string): TExpPageLinksArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodePageLinks(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodePriceArray(const AJson: IExpJson; const AWhere: string): TExpPriceArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodePrice(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeProblemArray(const AJson: IExpJson; const AWhere: string): TExpProblemArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeProblem(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeRangeArray(const AJson: IExpJson; const AWhere: string): TExpRangeArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeRange(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeRatingArray(const AJson: IExpJson; const AWhere: string): TExpRatingArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeRating(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeRichTextArray(const AJson: IExpJson; const AWhere: string): TExpRichTextArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeRichText(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeVersionArray(const AJson: IExpJson; const AWhere: string): TExpVersionArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeVersion(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeVersionOpenapiArray(const AJson: IExpJson; const AWhere: string): TExpVersionOpenapiArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeVersionOpenapi(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
+end;
+
+function ExpDecodeVersionGraphqlArray(const AJson: IExpJson; const AWhere: string): TExpVersionGraphqlArray;
+var
+  I: Integer;
+begin
+  ExpExpectArray(AJson, AWhere);
+  Result := nil;
+  SetLength(Result, AJson.Count);
+  for I := 0 to AJson.Count - 1 do
+    Result[I] := ExpDecodeVersionGraphql(AJson.Item(I), AWhere + '[' + IntToStr(I) + ']');
 end;
 
 function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: string): Boolean;
@@ -2631,6 +3062,342 @@ begin
     AValue := ExpDecodeVersion(V, AName)
   else
     AValue := Default(TExpVersion);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpAuthorArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeAuthorArray(V, AName)
+  else
+    AValue := Default(TExpAuthorArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpBinaryFileArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeBinaryFileArray(V, AName)
+  else
+    AValue := Default(TExpBinaryFileArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpContentBaseArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeContentBaseArray(V, AName)
+  else
+    AValue := Default(TExpContentBaseArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpContentClassListArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeContentClassListArray(V, AName)
+  else
+    AValue := Default(TExpContentClassListArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpContentPageArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeContentPageArray(V, AName)
+  else
+    AValue := Default(TExpContentPageArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpContentReferenceArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeContentReferenceArray(V, AName)
+  else
+    AValue := Default(TExpContentReferenceArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpCountryArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeCountryArray(V, AName)
+  else
+    AValue := Default(TExpCountryArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpCurrencyPriceArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeCurrencyPriceArray(V, AName)
+  else
+    AValue := Default(TExpCurrencyPriceArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpEnhancedLinkArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeEnhancedLinkArray(V, AName)
+  else
+    AValue := Default(TExpEnhancedLinkArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpEnumValueArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeEnumValueArray(V, AName)
+  else
+    AValue := Default(TExpEnumValueArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpGeoLocationArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeGeoLocationArray(V, AName)
+  else
+    AValue := Default(TExpGeoLocationArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpImageArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeImageArray(V, AName)
+  else
+    AValue := Default(TExpImageArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpImageFocalPointArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeImageFocalPointArray(V, AName)
+  else
+    AValue := Default(TExpImageFocalPointArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpLinkArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeLinkArray(V, AName)
+  else
+    AValue := Default(TExpLinkArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpLocationArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeLocationArray(V, AName)
+  else
+    AValue := Default(TExpLocationArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpMatrixArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeMatrixArray(V, AName)
+  else
+    AValue := Default(TExpMatrixArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpMetadataArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeMetadataArray(V, AName)
+  else
+    AValue := Default(TExpMetadataArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpOptionGroupArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeOptionGroupArray(V, AName)
+  else
+    AValue := Default(TExpOptionGroupArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpOptionListArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeOptionListArray(V, AName)
+  else
+    AValue := Default(TExpOptionListArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpPageLinksArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodePageLinksArray(V, AName)
+  else
+    AValue := Default(TExpPageLinksArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpPriceArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodePriceArray(V, AName)
+  else
+    AValue := Default(TExpPriceArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpProblemArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeProblemArray(V, AName)
+  else
+    AValue := Default(TExpProblemArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpRangeArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeRangeArray(V, AName)
+  else
+    AValue := Default(TExpRangeArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpRatingArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeRatingArray(V, AName)
+  else
+    AValue := Default(TExpRatingArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpRichTextArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeRichTextArray(V, AName)
+  else
+    AValue := Default(TExpRichTextArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpVersionArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeVersionArray(V, AName)
+  else
+    AValue := Default(TExpVersionArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpVersionOpenapiArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeVersionOpenapiArray(V, AName)
+  else
+    AValue := Default(TExpVersionOpenapiArray);
+end;
+
+function ExpFieldAs(const AContent: TExpContentBase; const AName: string; out AValue: TExpVersionGraphqlArray): Boolean;
+var
+  V: IExpJson;
+begin
+  V := ExpFieldValue(AContent.Fields, AName);
+  Result := V <> nil;
+  if Result then
+    AValue := ExpDecodeVersionGraphqlArray(V, AName)
+  else
+    AValue := Default(TExpVersionGraphqlArray);
 end;
 
 end.

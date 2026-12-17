@@ -237,6 +237,9 @@ class Contract:
                                       "doc": schema.get("description")}
             else:
                 self.record(name, schema, where)
+        # An array type of every record, for the fields of a content that list one (ExpFieldAs).
+        for name in list(self.records):
+            self.array({"kind": "record", "pas": name}, f"components.schemas ({name}[])")
         for name, alias in self.aliases.items():
             if alias["target"] not in self.records:
                 fail(f"{name}: an alias of something other than an object schema is not known")
@@ -513,6 +516,7 @@ def render_models(contract):
                 "  I: Integer;",
                 "begin",
                 "  ExpExpectArray(AJson, AWhere);",
+                "  Result := nil;",
                 "  SetLength(Result, AJson.Count);",
                 "  for I := 0 to AJson.Count - 1 do",
             ]
@@ -669,6 +673,7 @@ def render_client(contract, operations):
             "  LIfNoneMatch: string;",
             "  LRoot: IExpJson;",
             "begin",
+            "  LQuery := Default(TExpQuery);",
             "  LIfNoneMatch := '';",
         ]
 

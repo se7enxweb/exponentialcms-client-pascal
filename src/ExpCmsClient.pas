@@ -457,6 +457,7 @@ var
   LIfNoneMatch: string;
   LRoot: IExpJson;
 begin
+  LQuery := Default(TExpQuery);
   LIfNoneMatch := '';
   LRoot := Execute('listClasses', ['classes'], LQuery, LIfNoneMatch, False, False);
   try
@@ -473,6 +474,7 @@ var
   LIfNoneMatch: string;
   LRoot: IExpJson;
 begin
+  LQuery := Default(TExpQuery);
   LIfNoneMatch := '';
   LRoot := Execute('getClass', ['classes', AIdentifier], LQuery, LIfNoneMatch, False, False);
   try
@@ -489,6 +491,7 @@ var
   LIfNoneMatch: string;
   LRoot: IExpJson;
 begin
+  LQuery := Default(TExpQuery);
   LIfNoneMatch := '';
   if AParams <> nil then
   begin
@@ -514,6 +517,7 @@ var
   LIfNoneMatch: string;
   LRoot: IExpJson;
 begin
+  LQuery := Default(TExpQuery);
   LIfNoneMatch := '';
   if AParams <> nil then
   begin
@@ -539,6 +543,7 @@ var
   LIfNoneMatch: string;
   LRoot: IExpJson;
 begin
+  LQuery := Default(TExpQuery);
   LIfNoneMatch := '';
   if AParams <> nil then
   begin
@@ -564,6 +569,7 @@ var
   LIfNoneMatch: string;
   LRoot: IExpJson;
 begin
+  LQuery := Default(TExpQuery);
   LIfNoneMatch := '';
   if AParams <> nil then
   begin
@@ -601,6 +607,7 @@ var
   LIfNoneMatch: string;
   LRoot: IExpJson;
 begin
+  LQuery := Default(TExpQuery);
   LIfNoneMatch := '';
   LRoot := Execute('getOpenApiDocument', ['openapi.json'], LQuery, LIfNoneMatch, False, False);
   Result := LRoot;
@@ -612,6 +619,7 @@ var
   LIfNoneMatch: string;
   LRoot: IExpJson;
 begin
+  LQuery := Default(TExpQuery);
   LIfNoneMatch := '';
   LQuery.Add('path', APath);
   if AParams <> nil then
@@ -638,6 +646,7 @@ var
   LIfNoneMatch: string;
   LRoot: IExpJson;
 begin
+  LQuery := Default(TExpQuery);
   LIfNoneMatch := '';
   LQuery.Add('q', AQ);
   if AParams <> nil then
@@ -672,6 +681,7 @@ var
   LIfNoneMatch: string;
   LRoot: IExpJson;
 begin
+  LQuery := Default(TExpQuery);
   LIfNoneMatch := '';
   LRoot := Execute('getVersion', ['version'], LQuery, LIfNoneMatch, False, False);
   try
