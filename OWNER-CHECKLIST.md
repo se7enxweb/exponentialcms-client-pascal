@@ -9,7 +9,7 @@ curated by Embarcadero and is not planned).
 OPM has no self-service upload and no API: its maintainer adds a package by hand from a zip and a short description,
 and updates it when asked. That request has to come from the owner's account.
 
-**State (2026-12-16): waiting for the owner.** 0.0.1 is a GitHub release; the package is not in OPM yet.
+**State (2026-12-17): waiting for the owner.** 0.0.1 and 0.0.2 are GitHub releases; the package is not in OPM yet.
 
 ## 1. The request
 
@@ -30,11 +30,11 @@ Description:   Client of the Exponential CMS content REST API (/api/content/v1),
                operation, typed exceptions with RFC 9457 problem details. fphttpclient + opensslsockets
                and fpjson; no other dependencies.
 Category:      Internet, Network
-Version:       0.0.1
+Version:       0.0.2
 License:       MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later (at the user's choice)
 Author:        7x (se7enx.com)
 Home page:     https://github.com/se7enxweb/exponentialcms-client-pascal
-Download:      https://github.com/se7enxweb/exponentialcms-client-pascal/releases/download/v0.0.1/exponentialcms_client-0.0.1.zip
+Download:      https://github.com/se7enxweb/exponentialcms-client-pascal/releases/download/v0.0.2/exponentialcms_client-0.0.2.zip
 Lazarus:       2.2 and later, FPC 3.2 and later
 Platforms:     Linux, macOS, Windows (HTTPS needs OpenSSL)
 Update link:   https://github.com/se7enxweb/exponentialcms-client-pascal/releases/latest

@@ -20,7 +20,7 @@
     </CompilerOptions>
     <Description Value="The client of the Exponential CMS content REST API (/api/content/v1), generated from the kernel's headless contract (OpenAPI 3.1): records for the value types, a method per operation, fphttpclient with opensslsockets and fpjson."/>
     <License Value="MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later, at your choice (see LICENSING.md)."/>
-    <Version Release="1"/>
+    <Version Release="2"/>
     <Files Count="4">
       <Item1>
         <Filename Value="src\ExpCmsJson.pas"/>
