@@ -24,6 +24,7 @@ type
     procedure TestPathParametersAreEncoded;
     procedure TestResolveSearchAndDocument;
     procedure TestErrorAnswers;
+    procedure TestPostWithAndWithoutBody;
     procedure TestTransportFailure;
     procedure TestDecodeFixtures;
     procedure TestPercentEncode;
@@ -202,7 +203,8 @@ begin
     Exit;
   Params := TExpSearchParams.Create;
   try
-    AssertEquals('class', 'article', Client.ResolvePath('/about/company').ClassIdentifier);
+    // the alias as urlAlias and as path (the mock wants both)
+    AssertEquals('class', 'article', Client.Resolve('/about/company').ClassIdentifier);
     Params.ParentLocationId := 2;
     Params.Cursor := 'ZXhwOjk=';
     AssertEquals('items', 2, Length(Client.Search('hello world', Params).Items));
@@ -210,6 +212,43 @@ begin
     AssertEquals('openapi', '3.1.0', Document.Get('openapi').AsString);
   finally
     Params.Free;
+    Client.Free;
+  end;
+end;
+
+procedure TExpClientTests.TestPostWithAndWithoutBody;
+var
+  Client: TExpClient;
+  Body: TExpEditorialDraftsCreateBody;
+  Functions: TExpStringArray;
+begin
+  if not MockClient(Client) then
+    Exit;
+  Body := TExpEditorialDraftsCreateBody.Create;
+  try
+    // a JSON body with the members that are set
+    Body.FromVersion := 3;
+    Body.Language := 'eng-GB';
+    AssertEquals('version', Int64(4), Client.EditorialDraftsCreate(57, Body).Version);
+    // a POST without a body
+    AssertTrue('published', Client.EditorialDraftsPublish(57, 4).Status = TExpEditorialScheduleResultStatus.Published);
+    // a list, comma separated, and a 403 problem
+    Functions := nil;
+    SetLength(Functions, 2);
+    Functions[0] := 'content/read';
+    Functions[1] := 'content/edit';
+    try
+      Client.AccessCheck(Functions);
+      Fail('no EExpForbidden');
+    except
+      on E: EExpForbidden do
+      begin
+        AssertEquals('status', 403, E.Status);
+        AssertTrue('code', E.Problem.Code = TExpProblemCode.Forbidden);
+      end;
+    end;
+  finally
+    Body.Free;
     Client.Free;
   end;
 end;

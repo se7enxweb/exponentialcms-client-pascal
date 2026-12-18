@@ -60,6 +60,18 @@ function ExpAsBoolean(const AValue: IExpJson; const AWhere: string): Boolean;
 // true or false, as a query parameter.
 function ExpBoolText(AValue: Boolean): string;
 
+// The writers of a request body: a string as a JSON string, a number as JSON, and the members of an object.
+function ExpJsonString(const AValue: string): string;
+function ExpJsonFloat(AValue: Double): string;
+function ExpJsonStrings(const AValues: array of string): string;
+function ExpJsonInt64s(const AValues: array of Int64): string;
+// Adds "AName": AJson to the members of an object (AMembers is the text between the braces).
+procedure ExpJsonMember(var AMembers: string; const AName, AJson: string);
+
+// The values of a list parameter, comma separated (style form, explode false).
+function ExpJoinStrings(const AValues: array of string): string;
+function ExpJoinInt64s(const AValues: array of Int64): string;
+
 implementation
 
 uses
@@ -385,6 +397,107 @@ begin
   if AValue.Kind <> jkBoolean then
     Mismatch(AWhere, 'a boolean');
   Result := AValue.AsBoolean;
+end;
+
+function ExpJsonString(const AValue: string): string;
+var
+  I: Integer;
+  C: Char;
+begin
+  Result := '"';
+  for I := 1 to Length(AValue) do
+  begin
+    C := AValue[I];
+    case C of
+      '"': Result := Result + '\"';
+      '\': Result := Result + '\\';
+      #8: Result := Result + '\b';
+      #9: Result := Result + '\t';
+      #10: Result := Result + '\n';
+      #12: Result := Result + '\f';
+      #13: Result := Result + '\r';
+    else
+      if Ord(C) < 32 then
+        Result := Result + '\u' + IntToHex(Ord(C), 4)
+      else
+        Result := Result + C;
+    end;
+  end;
+  Result := Result + '"';
+end;
+
+function ExpJsonFloat(AValue: Double): string;
+var
+  Settings: TFormatSettings;
+begin
+{$IFDEF FPC}
+  Settings := DefaultFormatSettings;
+{$ELSE}
+  Settings := TFormatSettings.Invariant;
+{$ENDIF}
+  Settings.DecimalSeparator := '.';
+  Result := FloatToStr(AValue, Settings);
+end;
+
+function ExpJsonStrings(const AValues: array of string): string;
+var
+  I: Integer;
+begin
+  Result := '[';
+  for I := Low(AValues) to High(AValues) do
+  begin
+    if I > Low(AValues) then
+      Result := Result + ',';
+    Result := Result + ExpJsonString(AValues[I]);
+  end;
+  Result := Result + ']';
+end;
+
+function ExpJsonInt64s(const AValues: array of Int64): string;
+var
+  I: Integer;
+begin
+  Result := '[';
+  for I := Low(AValues) to High(AValues) do
+  begin
+    if I > Low(AValues) then
+      Result := Result + ',';
+    Result := Result + IntToStr(AValues[I]);
+  end;
+  Result := Result + ']';
+end;
+
+procedure ExpJsonMember(var AMembers: string; const AName, AJson: string);
+begin
+  if AMembers <> '' then
+    AMembers := AMembers + ',';
+  AMembers := AMembers + ExpJsonString(AName) + ':' + AJson;
+end;
+
+function ExpJoinStrings(const AValues: array of string): string;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := Low(AValues) to High(AValues) do
+  begin
+    if I > Low(AValues) then
+      Result := Result + ',';
+    Result := Result + AValues[I];
+  end;
+end;
+
+function ExpJoinInt64s(const AValues: array of Int64): string;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := Low(AValues) to High(AValues) do
+  begin
+    if I > Low(AValues) then
+      Result := Result + ',';
+    Result := Result + IntToStr(AValues[I]);
+  end;
 end;
 
 function ExpBoolText(AValue: Boolean): string;

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.0.2
+
+- Updated: The client is generated from the kernel's core contract `share/api/exponential-core.openapi.json` (schema
+  `32822b8b68a6`, published by se7enxweb/exponential since `d867300022`, before `da5fb4df49c5`), the read API with
+  the editorial, media and access feature sets. The scripts take `CONTRACT=core|extended` (default core).
+- Added: The operations of the editorial, media and access feature sets: drafts, versions, diff, locks, locations,
+  translations, approval, scheduling, preview tokens, uploads, image aliases and focal points, access checks.
+- Updated: `GET /resolve` takes `urlAlias`; `path` is deprecated and still accepted.
+- Updated: `Content` is one object schema instead of an `allOf`, every cacheable GET takes `If-None-Match`, and
+  eztags fields carry `<field>_tags`.
+- Added: Every operation of the contract is generated, not only GET: POST, PUT, PATCH and DELETE, with the request
+  body as an object of `TExp<Operation>Body` (a property per member, written as JSON once it is set). List
+  parameters are dynamic arrays, sent comma separated; validation keywords, unions of several shapes and values of
+  several types (as `IExpJson`) and path-level parameters are known to the generator.
+- Added: `TExpClient.Resolve` sends the alias as `urlAlias` and as the deprecated `path` (a kernel before the 6.0.15
+  contract knows only `path`).
+- Updated: `ExpFieldAs` takes a `TExpContent` (and still a `TExpContentBase`): `Content` is a record of its own now.
+  The transport sends the method and the body (fphttpclient and System.Net.HttpClient).
+- Added: Tests: a POST with a JSON body, a POST without one, a comma separated list with a 403 problem, `/resolve`
+  with `urlAlias` and `path`.
+
 ## 0.0.1
 
 - Added: The Pascal client of the content REST API `/api/content/v1`, generated from the kernel's core contract

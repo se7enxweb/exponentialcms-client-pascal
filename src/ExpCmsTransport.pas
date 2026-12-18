@@ -15,7 +15,7 @@ uses
 
 const
   // The version of this client.
-  ExpClientVersion = '0.0.1';
+  ExpClientVersion = '0.0.2';
   // The User-Agent of every request unless TExpClientCore.UserAgent sets another.
   ExpDefaultUserAgent = 'exponentialcms-client-pascal/' + ExpClientVersion;
 
@@ -113,14 +113,15 @@ type
     FTimeoutMs: Integer;
     FLastMeta: TExpMeta;
     FLastBody: string;
-    procedure Send(const AUrl: string; const AHeaderNames, AHeaderValues: array of string; out AStatus: Integer;
-      out ABody: string; AResponseHeaders: TStrings);
+    procedure Send(const AMethod, AUrl, ARequestBody: string; const AHeaderNames, AHeaderValues: array of string;
+      out AStatus: Integer; out ABody: string; AResponseHeaders: TStrings);
   protected
-    // One request of an operation: the path segments below the base URL (not encoded), the query, If-None-Match,
-    // and whether the operation takes lang and imageAliases (the client's Language and ImageAliases are added
-    // when the query has none). Gives the parsed answer or raises.
-    function Execute(const AOperation: string; const ASegments: array of string; const AQuery: TExpQuery;
-      const AIfNoneMatch: string; AAcceptsLanguage, AAcceptsImageAliases: Boolean): IExpJson;
+    // One request of an operation: the method (GET, POST, PUT, PATCH, DELETE), the path segments below the base
+    // URL (not encoded), the query, the request body (JSON; empty: none), If-None-Match, and whether the operation
+    // takes lang and imageAliases (the client's Language and ImageAliases are added when the query has none).
+    // Gives the parsed answer or raises.
+    function Execute(const AOperation, AMethod: string; const ASegments: array of string; const AQuery: TExpQuery;
+      const ARequestBody, AIfNoneMatch: string; AAcceptsLanguage, AAcceptsImageAliases: Boolean): IExpJson;
     // The exception of a 2xx answer that does not decode.
     function InvalidResponse(const AMessage: string): EExpInvalidResponse;
   public
@@ -226,16 +227,24 @@ end;
 
 {$IFDEF FPC}
 
-procedure TExpClientCore.Send(const AUrl: string; const AHeaderNames, AHeaderValues: array of string;
-  out AStatus: Integer; out ABody: string; AResponseHeaders: TStrings);
+procedure TExpClientCore.Send(const AMethod, AUrl, ARequestBody: string; const AHeaderNames,
+  AHeaderValues: array of string; out AStatus: Integer; out ABody: string; AResponseHeaders: TStrings);
 var
   Http: TFPHTTPClient;
   Stream: TMemoryStream;
+  Source: TStringStream;
   I: Integer;
 begin
   Http := TFPHTTPClient.Create(nil);
   Stream := TMemoryStream.Create;
+  Source := nil;
   try
+    // A POST, PUT, PATCH or DELETE sends its body (none: Content-Length 0)
+    if AMethod <> 'GET' then
+    begin
+      Source := TStringStream.Create(ARequestBody);
+      Http.RequestBody := Source;
+    end;
     // The token goes to the host of the base URL only: with one, a redirect is not followed.
     Http.AllowRedirect := FBearerToken = '';
     if FTimeoutMs > 0 then
@@ -243,13 +252,15 @@ begin
     for I := 0 to High(AHeaderNames) do
       Http.AddHeader(AHeaderNames[I], AHeaderValues[I]);
     // No allowed status codes: every status is an answer, read here.
-    Http.HTTPMethod('GET', AUrl, Stream, []);
+    Http.HTTPMethod(AMethod, AUrl, Stream, []);
     AStatus := Http.ResponseStatusCode;
     SetLength(ABody, Stream.Size);
     if Stream.Size > 0 then
       Move(Stream.Memory^, ABody[1], Stream.Size);
     AResponseHeaders.Assign(Http.ResponseHeaders);
   finally
+    Http.RequestBody := nil;
+    Source.Free;
     Stream.Free;
     Http.Free;
   end;
@@ -257,19 +268,23 @@ end;
 
 {$ELSE}
 
-procedure TExpClientCore.Send(const AUrl: string; const AHeaderNames, AHeaderValues: array of string;
-  out AStatus: Integer; out ABody: string; AResponseHeaders: TStrings);
+procedure TExpClientCore.Send(const AMethod, AUrl, ARequestBody: string; const AHeaderNames,
+  AHeaderValues: array of string; out AStatus: Integer; out ABody: string; AResponseHeaders: TStrings);
 var
   Http: THTTPClient;
   Response: IHTTPResponse;
   Stream: TBytesStream;
+  Source: TStringStream;
   Headers: TNetHeaders;
   Header: TNameValuePair;
   I: Integer;
 begin
   Http := THTTPClient.Create;
   Stream := TBytesStream.Create;
+  Source := nil;
   try
+    if AMethod <> 'GET' then
+      Source := TStringStream.Create(ARequestBody, TEncoding.UTF8);
     // The token goes to the host of the base URL only: with one, a redirect is not followed.
     Http.HandleRedirects := FBearerToken = '';
     if FTimeoutMs > 0 then
@@ -280,12 +295,13 @@ begin
     SetLength(Headers, Length(AHeaderNames));
     for I := 0 to High(AHeaderNames) do
       Headers[I] := TNetHeader.Create(AHeaderNames[I], AHeaderValues[I]);
-    Response := Http.Get(AUrl, Stream, Headers);
+    Response := Http.Execute(AMethod, AUrl, Source, Stream, Headers);
     AStatus := Response.StatusCode;
     ABody := TEncoding.UTF8.GetString(Stream.Bytes, 0, Stream.Size);
     for Header in Response.Headers do
       AResponseHeaders.Add(Header.Name + ': ' + Header.Value);
   finally
+    Source.Free;
     Stream.Free;
     Http.Free;
   end;
@@ -331,8 +347,9 @@ begin
   Result.Meta := FLastMeta;
 end;
 
-function TExpClientCore.Execute(const AOperation: string; const ASegments: array of string;
-  const AQuery: TExpQuery; const AIfNoneMatch: string; AAcceptsLanguage, AAcceptsImageAliases: Boolean): IExpJson;
+function TExpClientCore.Execute(const AOperation, AMethod: string; const ASegments: array of string;
+  const AQuery: TExpQuery; const ARequestBody, AIfNoneMatch: string; AAcceptsLanguage,
+  AAcceptsImageAliases: Boolean): IExpJson;
 var
   Query: TExpQuery;
   Url: string;
@@ -388,13 +405,15 @@ begin
     AddHeader('Authorization', 'Bearer ' + FBearerToken);
   if AIfNoneMatch <> '' then
     AddHeader('If-None-Match', AIfNoneMatch);
+  if ARequestBody <> '' then
+    AddHeader('Content-Type', 'application/json');
   // One request per connection: an answer without a length (304) ends when the server closes it.
   AddHeader('Connection', 'close');
 
   Headers := TStringList.Create;
   try
     try
-      Send(Url, Names, Values, Status, Body, Headers);
+      Send(AMethod, Url, ARequestBody, Names, Values, Status, Body, Headers);
     except
       on E: Exception do
         raise EExpTransportError.CreateFmt('%s: %s (%s)', [AOperation, E.Message, E.ClassName]);

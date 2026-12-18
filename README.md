@@ -25,7 +25,7 @@ Free Pascal 3.2 or later, tested in CI on Linux, macOS and Windows; the Lazarus 
   Manager.
 - **Free Pascal alone**: take the source of a release
   ([GitHub releases](https://github.com/se7enxweb/exponentialcms-client-pascal/releases), or
-  `git clone --branch v0.0.1 https://github.com/se7enxweb/exponentialcms-client-pascal`) and add its `src` to the unit
+  `git clone --branch v0.0.2 https://github.com/se7enxweb/exponentialcms-client-pascal`) and add its `src` to the unit
   path: `fpc -Mdelphi -Fuexponentialcms-client-pascal/src yourprogram.lpr`.
 - **Delphi** (10.3 or later): add the four units of `src` to the project or its search path. See
   [Delphi](#delphi).
@@ -78,6 +78,12 @@ end.
   ones an object of the operation's parameter class (`TExpListChildrenParams` ...; `nil` for none, the caller frees
   it): `Limit`, `Offset`, `Cursor`, `Sort`, `Order`, `Lang`, `ImageAliases`, `IfNoneMatch`, `&Class` ... A value is
   sent once it is set (`HasLimit`).
+- GET, POST and DELETE alike (`EditorialDraftsCreate`, `EditorialDraftsPublish`, `EditorialLockAcquire`,
+  `MediaUploadSign`, `AccessCheck` ...): a request body is an object of the operation's body class
+  (`TExpEditorialDraftsCreateBody` ...; the caller frees it), written as JSON with the members that are set. A list
+  parameter is a dynamic array (`TExpStringArray`, `TExpInt64Array`), sent comma separated.
+- `Client.Resolve('/about/company')` sends the alias as `urlAlias` and as the deprecated `path`: a kernel before the
+  6.0.15 contract knows only `path`, a current one takes `urlAlias` when both are sent.
 - A method gives a record of `ExpCmsModels` (`TExpContent`, `TExpContentPage`, `TExpVersion` ...). A value the
   contract lets be null or absent has a `Has...` flag beside it (`HasUrl`, `HasLocation`); an array is empty and a
   JSON value `nil` instead. An enum value this client does not know yet is `Unknown`.
@@ -246,8 +252,8 @@ The same contract, generated for other platforms. The contract itself is describ
 
 ## Versions
 
-The first version is 0.0.1 (`ExpClientVersion` in `src/ExpCmsTransport.pas` and the version of
-`exponentialcms_client.lpk`). A version is a tag `v<version>` on `main` with a GitHub release; a published version is
+The first version was 0.0.1; the current one is `ExpClientVersion` in `src/ExpCmsTransport.pas` and the version of
+`exponentialcms_client.lpk`. A version is a tag `v<version>` on `main` with a GitHub release; a published version is
 never changed or replaced. Free Pascal 3.2 is the oldest supported release.
 
 ## Licensing
