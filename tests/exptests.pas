@@ -220,16 +220,19 @@ procedure TExpClientTests.TestPostWithAndWithoutBody;
 var
   Client: TExpClient;
   Body: TExpEditorialDraftsCreateBody;
+  Params: TExpEditorialDraftsCreateParams;
   Functions: TExpStringArray;
 begin
   if not MockClient(Client) then
     Exit;
   Body := TExpEditorialDraftsCreateBody.Create;
+  Params := TExpEditorialDraftsCreateParams.Create;
   try
-    // a JSON body with the members that are set
+    // a JSON body with the members that are set, and the ETag the program read as If-Match
     Body.FromVersion := 3;
     Body.Language := 'eng-GB';
-    AssertEquals('version', Int64(4), Client.EditorialDraftsCreate(57, Body).Version);
+    Params.IfMatch := '"c57-3"';
+    AssertEquals('version', Int64(4), Client.EditorialDraftsCreate(57, Body, Params).Version);
     // a POST without a body
     AssertTrue('published', Client.EditorialDraftsPublish(57, 4).Status = TExpEditorialScheduleResultStatus.Published);
     // a list, comma separated, and a 403 problem
@@ -248,6 +251,7 @@ begin
       end;
     end;
   finally
+    Params.Free;
     Body.Free;
     Client.Free;
   end;

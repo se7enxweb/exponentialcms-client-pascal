@@ -373,7 +373,9 @@ class Contract:
             fail(f"{where}: a parameter of type {kind} is not known")
         if param["in"] not in ("path", "query", "header"):
             fail(f"{where}: a parameter in {param['in']} is not known")
-        if param["in"] == "header" and param["name"].lower() != "if-none-match":
+        # If-None-Match makes a read conditional (304 when the ETag is current), If-Match a write (412 when what it
+        # changes has changed since); the transport sends both
+        if param["in"] == "header" and param["name"].lower() not in ("if-none-match", "if-match"):
             fail(f"{where}: the header parameter {param['name']} is not known")
         name = ident(param["name"])
         return {
@@ -818,16 +820,19 @@ def render_client(contract, operations):
         required = [p for p in op["params"] if p["required"]]
         optional = [p for p in op["params"] if not p["required"]]
         signature = op["signature"].replace(" = nil", "")
+        if_match = any(p["in"] == "header" and p["name"].lower() == "if-match" for p in op["params"])
         out += [
             f"function TExpClient.{op['method']}({signature}): {op['answer']};",
             "var",
             "  LQuery: TExpQuery;",
             "  LIfNoneMatch: string;",
+        ] + (["  LIfMatch: string;"] if if_match else []) + [
             "  LRequestBody: string;",
             "  LRoot: IExpJson;",
             "begin",
             "  LQuery := Default(TExpQuery);",
             "  LIfNoneMatch := '';",
+        ] + (["  LIfMatch := '';"] if if_match else []) + [
             "  LRequestBody := '';",
         ]
         if op["body"]:
@@ -854,7 +859,8 @@ def render_client(contract, operations):
             for p in optional:
                 b = bare(p["prop"])
                 if p["in"] == "header":
-                    out += [f"    if AParams.Has{b} then", f"      LIfNoneMatch := AParams.{p['prop']};"]
+                    local = "LIfMatch" if p["name"].lower() == "if-match" else "LIfNoneMatch"
+                    out += [f"    if AParams.Has{b} then", f"      {local} := AParams.{p['prop']};"]
                 else:
                     out += [f"    if AParams.Has{b} then",
                             f"      LQuery.Add({quote(p['name'])}, {text_of(p, 'AParams.' + p['prop'])});"]
@@ -869,7 +875,7 @@ def render_client(contract, operations):
         accepts_aliases = any(p["in"] == "query" and p["name"] == "imageAliases" for p in op["params"])
         out.append(f"  LRoot := Execute({quote(op['id'])}, {quote(op['verb'])}, [{', '.join(segments)}], LQuery, "
                    f"LRequestBody, LIfNoneMatch, {'True' if accepts_language else 'False'}, "
-                   f"{'True' if accepts_aliases else 'False'});")
+                   f"{'True' if accepts_aliases else 'False'}{', LIfMatch' if if_match else ''});")
         if op["answer"] == "IExpJson":
             out.append("  Result := LRoot;")
         else:
