@@ -117,11 +117,13 @@ type
       out AStatus: Integer; out ABody: string; AResponseHeaders: TStrings);
   protected
     // One request of an operation: the method (GET, POST, PUT, PATCH, DELETE), the path segments below the base
-    // URL (not encoded), the query, the request body (JSON; empty: none), If-None-Match, and whether the operation
-    // takes lang and imageAliases (the client's Language and ImageAliases are added when the query has none).
+    // URL (not encoded), the query, the request body (JSON; empty: none), If-None-Match, whether the operation
+    // takes lang and imageAliases (the client's Language and ImageAliases are added when the query has none), and
+    // If-Match (the ETag a write is about: 412 when it changed since; empty: none).
     // Gives the parsed answer or raises.
     function Execute(const AOperation, AMethod: string; const ASegments: array of string; const AQuery: TExpQuery;
-      const ARequestBody, AIfNoneMatch: string; AAcceptsLanguage, AAcceptsImageAliases: Boolean): IExpJson;
+      const ARequestBody, AIfNoneMatch: string; AAcceptsLanguage, AAcceptsImageAliases: Boolean;
+      const AIfMatch: string = ''): IExpJson;
     // The exception of a 2xx answer that does not decode.
     function InvalidResponse(const AMessage: string): EExpInvalidResponse;
   public
@@ -349,7 +351,7 @@ end;
 
 function TExpClientCore.Execute(const AOperation, AMethod: string; const ASegments: array of string;
   const AQuery: TExpQuery; const ARequestBody, AIfNoneMatch: string; AAcceptsLanguage,
-  AAcceptsImageAliases: Boolean): IExpJson;
+  AAcceptsImageAliases: Boolean; const AIfMatch: string): IExpJson;
 var
   Query: TExpQuery;
   Url: string;
@@ -405,6 +407,8 @@ begin
     AddHeader('Authorization', 'Bearer ' + FBearerToken);
   if AIfNoneMatch <> '' then
     AddHeader('If-None-Match', AIfNoneMatch);
+  if AIfMatch <> '' then
+    AddHeader('If-Match', AIfMatch);
   if ARequestBody <> '' then
     AddHeader('Content-Type', 'application/json');
   // One request per connection: an answer without a length (304) ends when the server closes it.
