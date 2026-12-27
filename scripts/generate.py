@@ -11,6 +11,10 @@ A request body is an object of TExp<Operation>Body (a property per member, sent 
 it), written as JSON. A list parameter is a dynamic array, sent comma separated. A union of several shapes, a value of
 several types and a free object are an IExpJson.
 
+A schema that holds a list of itself (a custom tag with the tags in it) is a record whose field is an
+IExp<Schema>List, an interface declared forward: a dynamic array of the record needs the complete record. Its Items
+is that array.
+
 A construct of the contract this generator does not know is an error, never a guess: when the kernel's contract
 starts using one, CI fails here and the generator learns it in the same pull request.
 """
@@ -124,13 +128,15 @@ class Contract:
         self.aliases = {}   # name -> target record name
         self.enums = {}     # name -> {"values", "names", "unknown", "doc"}
         self.arrays = {}    # name -> item type (a type dict)
+        self.lists = {}     # name of the list interface of a record that holds itself -> its array type
         self.order = []     # (kind, name) in declaration order
         self.declared = set()
 
     # Type names
     def claim(self, name, where):
         key = name.lower()
-        if key in {n.lower() for n in list(self.records) + list(self.aliases) + list(self.enums) + list(self.arrays)}:
+        if key in {n.lower() for n in list(self.records) + list(self.aliases) + list(self.enums) + list(self.arrays)
+                   + list(self.lists)}:
             fail(f"{where}: the type name {name} is taken twice")
 
     def ref_name(self, ref, where):
@@ -260,6 +266,14 @@ class Contract:
             if alias["target"] not in self.records:
                 fail(f"{name}: an alias of something other than an object schema is not known")
 
+    def list_of(self, array, where):
+        """The interface that holds the dynamic array type `array` of a record that is not complete yet."""
+        name = "I" + array[1:-len("Array")] + "List"
+        if name not in self.lists:
+            self.claim(name, where)
+            self.lists[name] = array
+        return name
+
     def resolve(self, name):
         return self.aliases[name]["target"] if name in self.aliases else name
 
@@ -271,7 +285,7 @@ class Contract:
             if (kind, name) in self.declared:
                 return
             if (kind, name) in visiting:
-                fail(f"{name}: a type that contains itself is not known")
+                fail(f"{name}: a type that contains itself other than in a list is not known")
             visiting.add((kind, name))
             if kind == "alias":
                 visit("record", self.aliases[name]["target"])
@@ -279,7 +293,11 @@ class Contract:
                 visit_type(self.arrays[name])
             elif kind == "record":
                 for field in self.records[name]["fields"]:
-                    visit_type(field["type"])
+                    array = field["type"]
+                    if array["kind"] == "array" and ("record", array["item"]["pas"]) in visiting:
+                        field["type"] = {"kind": "list", "pas": self.list_of(array["pas"], name)}
+                    else:
+                        visit_type(array)
             visiting.discard((kind, name))
             self.declared.add((kind, name))
             self.order.append((kind, name))
@@ -300,6 +318,8 @@ class Contract:
             visit("alias", name)
         for name in self.arrays:
             visit("array", name)
+        for name in self.lists:
+            self.order.append(("list", name))
 
     # The parameters of an operation
     def parameter(self, raw, operation_id, where):
@@ -458,7 +478,7 @@ def decode_expr(contract, kind, value, where):
         return value
     if k == "enum":
         return f"ExpParse{kind['pas'][4:]}(ExpAsString({value}, {where}))"
-    if k in ("record", "array"):
+    if k in ("record", "array", "list"):
         return f"{decoder(contract, kind['pas'])}({value}, {where})"
     fail(f"no decoder for {k}")
 
@@ -487,6 +507,8 @@ def render_models(contract):
         "",
         "type",
     ]
+    for name in contract.lists:
+        out += [f"  {name} = interface;", ""]
     for kind, name in contract.order:
         if kind == "enum":
             enum = contract.enums[name]
@@ -499,6 +521,15 @@ def render_models(contract):
             if item.get("null_empty"):
                 out.append("  // A null item is an empty string.")
             out.append(f"  {name} = array of {item['pas']};")
+        elif kind == "list":
+            array = contract.lists[name]
+            out += [
+                f"  // The {contract.arrays[array]['pas']} values in a {contract.arrays[array]['pas']}; "
+                f"Exp{name[4:]} makes one of an array.",
+                f"  {name} = interface",
+                f"    function Items: {array};",
+                "  end;",
+            ]
         elif kind == "alias":
             alias = contract.aliases[name]
             out += comment(alias["doc"], "  ")
@@ -527,13 +558,16 @@ def render_models(contract):
         if enum["unknown"]:
             signatures.append(("enum", name, f"function ExpParse{name[4:]}(const AValue: string): {name};"))
     for kind, name in contract.order:
-        if kind in ("record", "alias", "array"):
+        if kind in ("record", "alias", "array", "list"):
             signatures.append((kind, name, f"function {decoder(contract, name)}(const AJson: IExpJson; "
                                             f"const AWhere: string): {name};"))
     out.append("// The decoders raise EExpDecodeError, naming the place, when the JSON is not what the contract says.")
     for _, _, signature in signatures:
         out.append(signature)
     out.append("")
+    for name, array in contract.lists.items():
+        out += [f"// The list of a {contract.arrays[array]['pas']} that holds AItems.",
+                f"function Exp{name[4:]}(const AItems: {array}): {name};", ""]
     out += [
         "// A field of a content as a value type of the contract: False when the field is absent or null. Raises",
         "// EExpDecodeError when it is not of that type.",
@@ -550,6 +584,38 @@ def render_models(contract):
             out.append(f"function ExpFieldAs(const AContent: {content}; const AName: string; out AValue: {name}): "
                        "Boolean; overload;")
     out += ["", "implementation", ""]
+    if contract.lists:
+        out += ["type"]
+        for name, array in contract.lists.items():
+            out += [
+                f"  T{name[1:]} = class(TInterfacedObject, {name})",
+                "  private",
+                f"    FItems: {array};",
+                "  public",
+                f"    constructor Create(const AItems: {array});",
+                f"    function Items: {array};",
+                "  end;",
+                "",
+            ]
+        for name, array in contract.lists.items():
+            out += [
+                f"constructor T{name[1:]}.Create(const AItems: {array});",
+                "begin",
+                "  inherited Create;",
+                "  FItems := AItems;",
+                "end;",
+                "",
+                f"function T{name[1:]}.Items: {array};",
+                "begin",
+                "  Result := FItems;",
+                "end;",
+                "",
+                f"function Exp{name[4:]}(const AItems: {array}): {name};",
+                "begin",
+                f"  Result := T{name[1:]}.Create(AItems);",
+                "end;",
+                "",
+            ]
     # Enum parsers
     for name, enum in contract.enums.items():
         if not enum["unknown"]:
@@ -601,6 +667,15 @@ def render_models(contract):
             else:
                 out.append(f"    Result[I] := {expr};")
             out += ["end;", ""]
+        elif kind == "list":
+            array = contract.lists[name]
+            out += [
+                f"function {fn}(const AJson: IExpJson; const AWhere: string): {name};",
+                "begin",
+                f"  Result := Exp{name[4:]}({decoder(contract, array)}(AJson, AWhere));",
+                "end;",
+                "",
+            ]
         elif kind == "record":
             record = contract.records[name]
             out += [
