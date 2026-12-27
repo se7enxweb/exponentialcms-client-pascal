@@ -86,7 +86,8 @@ end.
   6.0.15 contract knows only `path`, a current one takes `urlAlias` when both are sent.
 - A method gives a record of `ExpCmsModels` (`TExpContent`, `TExpContentPage`, `TExpVersion` ...). A value the
   contract lets be null or absent has a `Has...` flag beside it (`HasUrl`, `HasLocation`); an array is empty and a
-  JSON value `nil` instead. An enum value this client does not know yet is `Unknown`.
+  JSON value `nil` instead. An enum value this client does not know yet is `Unknown`. The tags inside a
+  custom tag are `Tag.Children.Items`.
 - `LastMeta` holds the headers of the last answer: `ETag`, `SchemaHash` (`X-Exponential-Schema`), `CacheTags`,
   `RequestId`, `RateLimitRemaining` and `RetryAfter` (`-1` when absent).
 - The client takes the base URL; `Language` and `ImageAliases` apply to every request that does not set its own,

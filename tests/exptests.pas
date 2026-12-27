@@ -27,6 +27,7 @@ type
     procedure TestPostWithAndWithoutBody;
     procedure TestTransportFailure;
     procedure TestDecodeFixtures;
+    procedure TestNestedCustomTags;
     procedure TestPercentEncode;
   end;
 
@@ -355,6 +356,29 @@ begin
   end;
   AssertTrue('unknown enum', ExpParseProblemCode('something_new') = TExpProblemCode.Unknown);
   AssertTrue('known enum', ExpParseProblemCode('rate_limited') = TExpProblemCode.RateLimited);
+end;
+
+procedure TExpClientTests.TestNestedCustomTags;
+var
+  Intro: TExpRichText;
+  Factbox, Quote, Built: TExpRichTextCustomTag;
+begin
+  AssertTrue('intro', ExpFieldAs(ExpDecodeContent(Fixture('content.json'), '$'), 'intro', Intro));
+  AssertEquals('custom tags', 1, Length(Intro.CustomTags));
+  Factbox := Intro.CustomTags[0];
+  AssertEquals('custom tag', 'factbox', Factbox.Name);
+  AssertEquals('attribute', 'Facts', Factbox.Attributes[0].Value);
+  AssertFalse('a null attribute value', Factbox.Attributes[1].HasValue);
+  AssertEquals('tags in the tag', 1, Length(Factbox.Children.Items));
+  Quote := Factbox.Children.Items[0];
+  AssertEquals('the tag in the tag', 'quote', Quote.Name);
+  AssertEquals('its text', 'Said', Quote.Text);
+  AssertEquals('the tag two levels down', 'sub', Quote.Children.Items[0].Name);
+  AssertEquals('a tag without tags', 0, Length(Quote.Children.Items[0].Children.Items));
+  // A tag built from an array of tags
+  Built := Default(TExpRichTextCustomTag);
+  Built.Children := ExpRichTextCustomTagList(Intro.CustomTags);
+  AssertEquals('a list made of an array', 'quote', Built.Children.Items[0].Children.Items[0].Name);
 end;
 
 procedure TExpClientTests.TestPercentEncode;
